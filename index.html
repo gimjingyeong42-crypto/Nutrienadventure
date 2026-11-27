@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fff1cf">
+<title>지방이의 소화기관 대모험</title>
+<style>
+:root{--brown:#684323;--brown2:#8b5b31;--cream:#fffaf0;--gold:#f4c45b;--pink:#f4c3bd;--green:#c9dfa9;--blue:#c6dfef}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at top left,#fff9e8,#f8e4d9 70%);color:var(--brown);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;touch-action:pan-y}
+button{font:inherit;touch-action:manipulation;cursor:pointer;border:0}
+.app{max-width:900px;margin:auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:clamp(23px,5vw,38px);margin:0;color:#75471f}
+.sub{margin:3px 0 0;color:#987653;font-size:14px}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:#fffdf7;border:1px solid #edd7ad;border-radius:999px;padding:8px 12px;font-weight:800}
+.sound{background:#76502e;color:white;border-radius:999px;padding:9px 12px;font-weight:800}
+.card{background:#fffdf7;border:2px solid #efd9b2;border-radius:22px;padding:16px;box-shadow:0 7px 20px #80552b12;margin-bottom:13px}
+.hero{display:flex;gap:14px;align-items:center}
+.mascot{width:88px;height:88px;flex:none;border-radius:25px;background:#fff0b8;display:grid;place-items:center;font-size:58px;position:relative}
+.mascot:after{content:"🛡️";position:absolute;right:-8px;bottom:-5px;font-size:29px}
+h2{font-size:21px;margin:0 0 7px}
+p{line-height:1.55}
+.progress{height:11px;background:#f0e5d3;border-radius:20px;overflow:hidden;margin-top:10px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#f4c45b,#e99656);transition:width .25s}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}
+.scene{min-height:150px;border-radius:18px;background:linear-gradient(135deg,#fff1c6,#ffe6dd);display:grid;place-items:center;text-align:center;padding:16px;margin:12px 0}
+.big{font-size:58px;line-height:1.2}
+.scene p{font-weight:800;margin:8px 0 0}
+.mission{line-height:1.6;min-height:54px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.choice{padding:14px 12px;border-radius:15px;background:#fff5dc;color:#694323;border:2px solid #e9d2a8;font-weight:800;box-shadow:0 3px 0 #e6d2b1;min-height:56px}
+.choice:active,.primary:active{transform:translateY(2px);box-shadow:none}
+.choice:disabled{opacity:.5}
+.primary{background:#805333;color:white;border-radius:15px;padding:14px 18px;font-weight:900;min-height:50px;box-shadow:0 4px 0 #59391f}
+.primary:disabled{opacity:.45}
+.feedback{font-weight:850;min-height:27px;margin-top:12px;line-height:1.5}
+.nextrow{display:flex;gap:9px;margin-top:10px}
+.nextrow button{flex:1}
+.fact{background:#f8f0e3;border-radius:15px;padding:12px;line-height:1.6;margin-top:10px}
+.stagechips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stagechip{font-size:12px;border-radius:99px;background:#f1e8db;padding:6px 9px;color:#977b5e}
+.stagechip.active{background:#f7d77f;color:#60401e;font-weight:900}
+.stagechip.done{background:#d7e8c4;color:#45612e}
+.small{font-size:13px;color:#927553;line-height:1.6}
+.quiz{border:2px dashed #e8c78e;background:#fffaf0;border-radius:16px;padding:13px;margin-top:13px}
+.quiz .choice{margin:5px 5px 0 0;min-height:44px}
+.hidden{display:none!important}
+.startbox{text-align:center;padding:22px 12px}
+.startbox .big{font-size:76px}
+.startbox p{max-width:560px;margin:10px auto 18px}
+footer{text-align:center;color:#987b5b;font-size:12px;padding:12px}
+@media(max-width:680px){.app{padding:10px}.grid{grid-template-columns:1fr}.card{padding:13px}.choices{grid-template-columns:1fr}.mascot{width:74px;height:74px;font-size:48px}.hud{width:100%;justify-content:space-between}.scene{min-height:125px}.big{font-size:50px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div><h1>🧈 지방이의 대모험</h1><p class="sub">소화기관을 탐험하고 지방의 비밀을 밝혀라!</p></div>
+ <div class="hud"><span class="chip" id="lifeHud">❤️❤️❤️</span><span class="chip" id="scoreHud">⭐ 0점</span><button class="sound" id="soundBtn" type="button">🔊 소리 켜기</button></div>
+</header>
+
+<section class="card" id="topCard">
+ <div class="hero">
+  <div class="mascot">💛</div>
+  <div style="flex:1"><h2 id="topTitle">모험 준비 완료!</h2><div id="topDesc">지방이와 함께 입에서 혈액까지 여행을 떠나자.</div><div class="progress"><div class="bar" id="progressBar"></div></div><div class="small" id="progressLabel">0 / 7 스테이지 완료</div></div>
+ </div>
+ <div class="stagechips" id="stageChips"></div>
+</section>
+
+<section class="card startbox" id="startScreen">
+ <div class="big">🧈🗡️🛡️</div>
+ <h2>지방이의 소화기관 대모험</h2>
+ <p>귀여운 지방이와 함께 소화기관을 하나씩 통과해 보자! 각 장소에서 미션과 퀴즈를 풀면 다음 스테이지로 갈 수 있어.</p>
+ <button class="primary" id="startBtn" type="button">🚀 모험 시작하기</button>
+ <p class="small">휴대폰·태블릿에서는 화면을 터치해서 플레이할 수 있어.</p>
+</section>
+
+<div class="grid hidden" id="gameArea">
+ <main class="card">
+  <h2 id="stageTitle">1. 입</h2>
+  <div class="scene"><div><div class="big" id="sceneEmoji">😁</div><p id="sceneCaption">음식물이 이빨에 의해 잘게 부서지는 곳이야.</p></div></div>
+  <p class="mission" id="missionText"></p>
+  <div class="choices" id="choiceArea"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="quiz hidden" id="quizBox"><h3 id="quizTitle">🧠 확인 퀴즈</h3><div id="quizChoices"></div><div class="feedback" id="quizFeedback"></div></div>
+  <div class="nextrow"><button class="primary hidden" id="nextBtn" type="button">다음 스테이지 →</button><button class="primary hidden" id="againBtn" type="button">처음부터 다시 ↻</button></div>
+ </main>
+ <aside class="card">
+  <h2>📖 탐험 수첩</h2>
+  <div class="fact" id="fact"><b>탐험 팁</b><br>지방의 대부분은 소장에서 소화돼.</div>
+  <h3 style="margin:15px 0 5px">오늘의 핵심 단어</h3>
+  <p class="small"><b>쓸개즙</b> · 지방을 작은 방울로 나눔<br><b>리파아제</b> · 지방을 분해하는 효소<br><b>융털</b> · 소장 안쪽의 흡수 구조<br><b>킬로미크론</b> · 지방 운반 입자</p>
+  <p class="small">💡 미션을 성공하고 퀴즈 정답을 맞혀야 다음 장소로 갈 수 있어.</p>
+ </aside>
+</div>
+<footer>학습용 게임 · 실제 인체의 소화 과정을 이해하기 쉽게 단순화했어.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+const stages=[
+ {name:"입",title:"1. 입 — 모험의 시작",emoji:"😁",caption:"음식물이 이빨에 의해 잘게 부서지는 곳이야.",mission:"지방이는 음식 덩어리 속에 있어. 이빨이 음식물을 잘게 부수도록 도와주자!",opts:["이빨로 잘게 씹기","그대로 삼키기"],correct:0,success:"성공! 음식물이 잘게 부서졌어. 지방 소화는 입에서 조금 시작될 수 있지만 대부분은 아직 분해되지 않아.",fact:"입에서는 씹기를 통해 음식물이 잘게 부서져. 지방 소화의 대부분은 소장에서 일어나.",q:"지방의 대부분은 어디에서 소화될까?",answers:["입","위","소장"],a:2},
+ {name:"식도",title:"2. 식도 — 꿈틀꿈틀 이동!",emoji:"〰️",caption:"식도의 연동 운동이 음식물을 위로 밀어 보내.",mission:"식도 벽의 꿈틀거리는 움직임을 따라 지방이를 위까지 이동시키자!",opts:["연동 운동을 따라가기","중력만 기다리기"],correct:0,success:"통과 성공! 식도의 연동 운동이 음식물을 위로 이동시켰어.",fact:"연동 운동은 소화관 벽의 근육이 수축과 이완을 반복해 내용물을 이동시키는 움직임이야.",q:"음식물을 식도에서 위로 보내는 움직임은?",answers:["유화 작용","연동 운동","확산"],a:1},
+ {name:"위",title:"3. 위 — 위액과 섞이기",emoji:"🫧",caption:"위에서는 음식물이 위액과 섞여. 지방은 일부만 분해될 수 있어.",mission:"위에서 음식물과 위액이 잘 섞이도록 움직임을 따라가자.",opts:["위의 뒤섞는 움직임 따라가기","위에서 바로 혈액으로 점프하기"],correct:0,success:"잘했어! 음식물이 위액과 섞였어. 이제 지방 소화의 핵심 장소인 소장으로 가자.",fact:"위에서도 일부 지방 분해가 일어날 수 있지만, 지방 소화의 핵심 장소는 소장이야.",q:"지방 소화의 핵심 장소는?",answers:["위","소장","식도"],a:1},
+ {name:"소장",title:"4. 소장 — 지방 분해 작전!",emoji:"🟡",caption:"쓸개즙과 리파아제가 차례로 중요한 일을 해.",mission:"먼저 쓸개즙으로 큰 지방 방울을 작은 방울로 나눈 다음, 리파아제로 지방을 분해하자.",opts:["① 쓸개즙으로 유화 → ② 리파아제로 분해","① 리파아제로 유화 → ② 쓸개즙으로 분해"],correct:0,success:"정확해! 쓸개즙은 지방을 작은 방울로 나누고, 리파아제는 지방을 지방산과 모노글리세리드 등으로 분해해.",fact:"쓸개즙은 소화 효소가 아니야. 지방을 잘게 흩어 효소가 작용하기 쉽게 도와줘.",q:"지방을 화학적으로 분해하는 소화 효소는?",answers:["쓸개즙","리파아제","아밀레이스"],a:1},
+ {name:"소장 융털",title:"5. 소장 융털 — 흡수 미션!",emoji:"🌱",caption:"분해된 지방 성분은 소장 세포 안으로 흡수돼.",mission:"분해된 지방 성분이 소장 세포 안으로 들어가도록 올바른 통로를 선택해!",opts:["소장 융털의 세포로 흡수","대장으로 보내기"],correct:0,success:"흡수 성공! 긴 사슬 지방산 등은 소장 세포 안에서 다시 중성지방으로 합쳐지고 킬로미크론으로 포장돼.",fact:"소장 융털은 영양소를 흡수하는 구조야. 긴 사슬 지방은 주로 킬로미크론으로 포장돼 림프관으로 이동해.",q:"소장에서 흡수된 긴 사슬 지방은 주로 무엇으로 포장될까?",answers:["적혈구","킬로미크론","담즙"],a:1},
+ {name:"림프관",title:"6. 림프관 — 미로 탈출!",emoji:"🧭",caption:"킬로미크론은 림프관을 따라 이동해 혈액으로 향해.",mission:"세 번의 갈림길을 통과해 가슴림프관을 거쳐 혈액으로 향하자!",maze:true,fact:"킬로미크론은 소장 융털의 림프관으로 들어가 림프를 따라 이동한 뒤 가슴림프관을 거쳐 혈액으로 들어가.",q:"킬로미크론이 소장 융털에서 처음 들어가는 통로는?",answers:["모세혈관","림프관","식도"],a:1},
+ {name:"혈액",title:"7. 혈액 — 최종 목적지!",emoji:"🩸",caption:"림프를 따라온 지방 운반 입자가 혈액으로 들어가 온몸으로 이동해.",mission:"마지막 관문! 지방이가 혈액으로 들어가는 올바른 경로를 확인하자.",opts:["가슴림프관 → 왼쪽 빗장밑정맥 부근 → 혈액","위 → 식도 → 혈액"],correct:0,success:"대모험 성공! 지방이가 림프관을 거쳐 혈액에 도착했어. 이제 온몸으로 운반될 수 있어!",fact:"킬로미크론은 가슴림프관을 통해 정맥 혈액으로 들어가.",q:"킬로미크론이 림프를 거쳐 혈액으로 들어가는 곳은?",answers:["왼쪽 빗장밑정맥 부근","위","대장"],a:0}
+];
+let idx=0,lives=3,score=0,completed=0,maze=0,missionDone=false,quizDone=false;
+let audioCtx=null,musicOn=false,musicTimer=null,stepNote=0;
+const $=id=>document.getElementById(id);
+function sound(type){
+ if(!audioCtx)return;
+ const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.connect(gain);gain.connect(audioCtx.destination);
+ const seq=type==="win"?[660,880,1100]:type==="bad"?[220,165]:[520,660];
+ const f=seq[Math.floor(Math.random()*seq.length)];
+ osc.type="sine";osc.frequency.setValueAtTime(f,now);osc.frequency.exponentialRampToValueAtTime(Math.max(90,f*.72),now+.18);
+ gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+.24);
+ osc.start(now);osc.stop(now+.25);
+}
+function startAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume();
+}
+function musicTick(){
+ if(!audioCtx||!musicOn)return;
+ const notes=[392,494,587,494,440,523,659,523];const f=notes[stepNote++%notes.length];
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
+ o.type="triangle";o.frequency.value=f;o.connect(g);g.connect(audioCtx.destination);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.32);
+ o.start(t);o.stop(t+.34);
+}
+function toggleSound(){
+ startAudio();musicOn=!musicOn;
+ $("soundBtn").textContent=musicOn?"🔊 소리 끄기":"🔇 소리 켜기";
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+ if(musicOn){musicTick();musicTimer=setInterval(musicTick,380);}
+}
+function updateHud(){
+ $("lifeHud").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
+ $("scoreHud").textContent="⭐ "+score+"점";
+ $("progressBar").style.width=(completed/7*100)+"%";
+ $("progressLabel").textContent=completed+" / 7 스테이지 완료";
+ $("stageChips").innerHTML=stages.map((s,i)=>'<span class="stagechip '+(i===idx?'active':i<completed?'done':'')+'">'+(i+1)+'. '+s.name+'</span>').join("");
+}
+function showStage(){
+ const s=stages[idx];maze=0;missionDone=false;quizDone=false;
+ $("stageTitle").textContent=s.title;$("sceneEmoji").textContent=s.emoji;$("sceneCaption").textContent=s.caption;
+ $("missionText").textContent=s.mission;$("fact").innerHTML="<b>이번 스테이지 과학 상식</b><br>"+s.fact;
+ $("feedback").textContent="";$("quizBox").classList.add("hidden");$("nextBtn").classList.add("hidden");$("againBtn").classList.add("hidden");
+ const area=$("choiceArea");area.innerHTML="";
+ if(s.maze){renderMaze();}else{s.opts.forEach((label,i)=>{const b=document.createElement("button");b.type="button";b.className="choice";b.textContent=label;b.addEventListener("click",()=>pickMission(i));area.appendChild(b);});}
+ $("topTitle").textContent=s.title;$("topDesc").textContent=s.caption;updateHud();
+}
+function wrong(msg){
+ lives--;score=Math.max(0,score-2);sound("bad");$("feedback").textContent=msg+" (목숨 -1)";$("feedback").style.color="#b64d43";updateHud();
+ if(lives<=0)endGame(false);
+}
+function pickMission(i){
+ if(missionDone)return;const s=stages[idx];
+ if(i!==s.correct){wrong("다시 생각해 보자! 탐험 수첩의 설명을 읽어봐.");return;}
+ missionDone=true;score+=10;sound("win");$("feedback").textContent="✨ "+s.success;$("feedback").style.color="#47753a";
+ $("choiceArea").innerHTML="";showQuiz();updateHud();
+}
+function renderMaze(){
+ const prompts=[
+  {emoji:"🌿",text:"갈림길 1 — 지방이 운반 입자가 들어갈 통로는?",opts:["림프관","혈액 모세혈관"]},
+  {emoji:"🛤️",text:"갈림길 2 — 림프가 모여 이동하는 큰 통로를 찾아!",opts:["가슴림프관 방향","소장으로 되돌아가기"]},
+  {emoji:"🚪",text:"마지막 갈림길 — 혈액으로 들어가는 출구는?",opts:["왼쪽 빗장밑정맥 부근","막힌 길로 올라가기"]}
+ ];
+ const p=prompts[maze];$("sceneEmoji").textContent=p.emoji;$("sceneCaption").textContent=p.text;
+ $("choiceArea").innerHTML="";p.opts.forEach((label,i)=>{const b=document.createElement("button");b.type="button";b.className="choice";b.textContent=label;b.addEventListener("click",()=>mazePick(i));$("choiceArea").appendChild(b);});
+}
+function mazePick(i){
+ if(i!==0){wrong("막다른 길이야! 림프의 이동 경로를 다시 생각해 보자.");return;}
+ maze++;score+=5;sound("tap");
+ if(maze===3){missionDone=true;$("choiceArea").innerHTML="";$("sceneEmoji").textContent="🎉";$("sceneCaption").textContent="미로 탈출 성공! 가슴림프관을 거쳐 혈액으로 향해."; $("feedback").textContent="🗺️ 모든 갈림길을 통과했어!";$("feedback").style.color="#47753a";showQuiz();updateHud();}
+ else{renderMaze();$("feedback").textContent="좋아! 다음 갈림길로 이동하자.";$("feedback").style.color="#47753a";updateHud();}
+}
+function showQuiz(){
+ const s=stages[idx];$("quizBox").classList.remove("hidden");$("quizTitle").textContent="🧠 확인 퀴즈: "+s.q;$("quizChoices").innerHTML="";$("quizFeedback").textContent="정답을 골라 봐!";
+ s.answers.forEach((a,i)=>{const b=document.createElement("button");b.type="button";b.className="choice";b.textContent=a;b.addEventListener("click",()=>answer(i));$("quizChoices").appendChild(b);});
+}
+function answer(i){
+ if(quizDone)return;const s=stages[idx];
+ if(i!==s.a){wrong("아쉽지만 다시 도전해 봐!");if(lives>0)$("quizFeedback").textContent="힌트를 읽고 다시 골라 봐.";return;}
+ quizDone=true;score+=10;completed=Math.max(completed,idx+1);sound("win");$("quizFeedback").textContent="정답! ⭐ 10점을 얻었어. 다음 스테이지로 갈 준비 완료!";$("quizFeedback").style.color="#47753a";
+ $("quizChoices").innerHTML="";$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=idx===6?"🏆 결과 보기":"다음 스테이지 →";updateHud();
+}
+function nextStage(){
+ if(!quizDone)return;
+ if(idx<6){idx++;sound("tap");showStage();}else endGame(true);
+}
+function endGame(win){
+ $("gameArea").classList.remove("hidden");$("startScreen").classList.add("hidden");
+ $("stageTitle").textContent=win?"모험 완료!":"모험이 잠시 멈췄어";
+ $("sceneEmoji").textContent=win?"🏆":"🥺";
+ $("sceneCaption").textContent=win?"지방이가 소화기관 탐험을 마치고 혈액에 도착했어!":"목숨을 모두 사용했어. 다시 도전해 보자!";
+ $("missionText").innerHTML=win?"최종 점수 <b>"+score+"점</b> · 완료 스테이지 <b>7 / 7</b><br>지방의 소화와 흡수 과정을 끝까지 탐험했어!":"괜찮아! 다시 도전하면서 지방의 소화 과정을 익혀 보자.";
+ $("choiceArea").innerHTML="";$("feedback").textContent=win?"🎉 축하해!":"";
+ $("quizBox").classList.add("hidden");$("nextBtn").classList.add("hidden");$("againBtn").classList.remove("hidden");
+ $("fact").innerHTML="<b>탐험 정리</b><br>입 → 식도 → 위 → 소장 → 소장 융털 → 림프관 → 혈액";
+ $("topTitle").textContent=win?"탐험 성공!":"다시 도전해 보자";$("topDesc").textContent=win?"지방이의 모험을 완수했어.":"처음부터 다시 시작할 수 있어.";
+ if(win){completed=7;updateHud();}
+}
+function begin(){
+ startAudio();$("startScreen").classList.add("hidden");$("gameArea").classList.remove("hidden");idx=0;lives=3;score=0;completed=0;showStage();sound("win");
+}
+$("soundBtn").addEventListener("click",toggleSound);
+$("startBtn").addEventListener("click",begin);
+$("nextBtn").addEventListener("click",nextStage);
+$("againBtn").addEventListener("click",()=>{idx=0;lives=3;score=0;completed=0;$("againBtn").classList.add("hidden");showStage();sound("tap");});
+updateHud();
+})();
+</script>
+</body>
+</html>
